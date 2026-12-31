@@ -148,7 +148,7 @@ export default function ProjectsSection() {
           <Badges project={detail} online={p.online} offline={p.offline} />
           <h3 className="judul-detail" id="judul-detail">{detail.title}</h3>
           {screenshots(detail).length > 0 && (
-            <ImageSlider key={detail.id} images={screenshots(detail)} title={detail.title} labels={t.ui} />
+            <ImageSlider key={detail.id} images={screenshots(detail)} title={detail.title} label={t.ui.gallery} />
           )}
           <p>{detail.detailDescription ?? detail.description}</p>
           <h4>{p.technologiesUsed}</h4>

@@ -4,16 +4,14 @@ import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import HeroSection from "@/components/HeroSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import { useUi } from "@/contexts/UiContext";
 import { startPageMotion } from "@/lib/pageMotion";
 
 export default function Home() {
-  const { paused } = useUi();
   const main = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (main.current) return startPageMotion(main.current, paused);
-  }, [paused]);
+    if (main.current) return startPageMotion(main.current);
+  }, []);
 
   return (
     <main id="porto" ref={main}>

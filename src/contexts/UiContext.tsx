@@ -6,9 +6,6 @@ type Theme = "light" | "dark";
 interface UiValue {
   theme: Theme;
   toggleTheme: () => void;
-  /** true kalau pengunjung menekan tombol jeda animasi */
-  paused: boolean;
-  togglePaused: () => void;
   toast: (message: string) => void;
 }
 
@@ -16,7 +13,6 @@ const UiContext = createContext<UiValue | undefined>(undefined);
 
 export function UiProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
-  const [paused, setPaused] = useState(false);
   const [message, setMessage] = useState("");
   const [shown, setShown] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -24,7 +20,6 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
   // Atribut di <html> sudah dipasang oleh skrip di layout sebelum halaman tampil.
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-    setPaused(document.documentElement.dataset.gerak === "mati");
   }, []);
 
   const save = (key: string, value: string) => {
@@ -40,13 +35,6 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
     setTheme(next);
   };
 
-  const togglePaused = () => {
-    const next = !paused;
-    document.documentElement.dataset.gerak = next ? "mati" : "hidup";
-    save("gerak", next ? "mati" : "hidup");
-    setPaused(next);
-  };
-
   const toast = useCallback((text: string) => {
     setMessage(text);
     setShown(true);
@@ -55,7 +43,7 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <UiContext.Provider value={{ theme, toggleTheme, paused, togglePaused, toast }}>
+    <UiContext.Provider value={{ theme, toggleTheme, toast }}>
       {children}
       <div id="toast" role="status" className={shown ? "on" : undefined}>
         {message}

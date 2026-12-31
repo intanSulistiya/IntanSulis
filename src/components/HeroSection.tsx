@@ -4,22 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import BlurText from "./BlurText";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useUi } from "@/contexts/UiContext";
 import { translations } from "@/locales/translations";
 
 export default function HeroSection() {
   const { language } = useLanguage();
   const t = translations[language];
-  const { paused } = useUi();
   const [greeting, setGreeting] = useState(0);
 
   useEffect(() => {
-    if (paused) return;
     const id = window.setInterval(() => {
       if (!document.hidden) setGreeting((n) => n + 1);
     }, 2400);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, []);
 
   const greetings = t.hero.rotatingTexts;
 

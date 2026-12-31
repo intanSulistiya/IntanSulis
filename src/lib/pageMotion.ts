@@ -5,7 +5,7 @@
  */
 const REVEAL = "h2, h3, .identitas, .pita, .fakta article, .layanan li, .kotak, .besar, .kontak > *, .sosial a";
 
-export function startPageMotion(root: HTMLElement, paused: boolean): () => void {
+export function startPageMotion(root: HTMLElement): () => void {
   const cleanups: (() => void)[] = [];
   const listen = <K extends keyof WindowEventMap>(type: K, fn: (e: WindowEventMap[K]) => void) => {
     window.addEventListener(type, fn, { passive: true });
@@ -39,7 +39,7 @@ export function startPageMotion(root: HTMLElement, paused: boolean): () => void 
   );
   const centre = window.matchMedia("(hover: none)").matches
     ? new IntersectionObserver(
-        (entries) => entries.forEach((e) => e.target.classList.toggle("aktif", e.isIntersecting && !paused)),
+        (entries) => entries.forEach((e) => e.target.classList.toggle("aktif", e.isIntersecting)),
         { rootMargin: "-38% 0px -38% 0px" },
       )
     : null;
@@ -49,7 +49,7 @@ export function startPageMotion(root: HTMLElement, paused: boolean): () => void 
     root.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
       if (seen.has(el) || (el.closest(".kotak") && !el.classList.contains("kotak"))) return;
       seen.add(el);
-      if (!paused && el.getBoundingClientRect().top > window.innerHeight * 0.9) {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.9) {
         el.classList.add("muncul");
         reveal.observe(el);
       }
@@ -83,16 +83,15 @@ export function startPageMotion(root: HTMLElement, paused: boolean): () => void 
         ry = ((pointer.px - r.left) / r.width - 0.5) * 7;
         rx = -((pointer.py - r.top) / r.height - 0.5) * 7;
       }
-      el.style.setProperty("--rx", paused ? "0deg" : `${rx.toFixed(2)}deg`);
-      el.style.setProperty("--ry", paused ? "0deg" : `${ry.toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
     });
     root.querySelectorAll<HTMLElement>(".apung3d").forEach((el) => {
       const r = (el.parentElement as HTMLElement).getBoundingClientRect();
       if (r.bottom < 0 || r.top > height) return;
       const depth = 10;
-      const still = paused || calm;
-      el.style.setProperty("--px", `${(still ? 0 : pointer.x * depth).toFixed(1)}px`);
-      el.style.setProperty("--py", `${(still ? 0 : pointer.y * depth * 0.6 + (r.top / height) * depth * 1.6).toFixed(1)}px`);
+      el.style.setProperty("--px", `${(calm ? 0 : pointer.x * depth).toFixed(1)}px`);
+      el.style.setProperty("--py", `${(calm ? 0 : pointer.y * depth * 0.6 + (r.top / height) * depth * 1.6).toFixed(1)}px`);
     });
   };
   const request = () => {
@@ -119,7 +118,7 @@ export function startPageMotion(root: HTMLElement, paused: boolean): () => void 
     pointer.py = e.clientY;
     pointer.card = target?.closest(".miring") ?? null;
     request();
-    if (!fine || paused) return;
+    if (!fine) return;
     root.querySelectorAll<HTMLElement>(".magnet").forEach((m) => {
       const r = m.getBoundingClientRect();
       const dx = e.clientX - r.left - r.width / 2;

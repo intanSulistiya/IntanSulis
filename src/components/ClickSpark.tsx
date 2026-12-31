@@ -1,12 +1,9 @@
 "use client";
 import { useEffect } from "react";
-import { useUi } from "@/contexts/UiContext";
 import { EASE } from "@/lib/effects";
 
 export default function ClickSpark() {
-  const { paused } = useUi();
   useEffect(() => {
-    if (paused) return;
     const onClick = (e: MouseEvent) => {
       if (!e.clientX || (e.target as Element).closest("dialog")) return;
       for (let i = 0; i < 8; i++) {
@@ -27,6 +24,6 @@ export default function ClickSpark() {
     };
     window.addEventListener("click", onClick);
     return () => window.removeEventListener("click", onClick);
-  }, [paused]);
+  }, []);
   return null;
 }

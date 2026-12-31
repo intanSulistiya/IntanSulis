@@ -1,5 +1,5 @@
 /* Adegan meja 3D (dipindahkan dari demo yang disetujui). JavaScript biasa: belum diberi tipe.
-   opts: { canvas, isPaused(), isCalm, onSay(kunci), onHearts(x, y), onAngle(derajat) } */
+   opts: { canvas, isCalm, onSay(kunci), onHearts(x, y), onAngle(derajat) } */
 import * as THREE from "three";
 
 export function createDeskScene(opts) {
@@ -278,18 +278,17 @@ export function createDeskScene(opts) {
   var awalJam=performance.now(),lalu=awalJam,jam={elapsedTime:0,getDelta:function(){var kini=performance.now(),d=(kini-lalu)/1000;lalu=kini;this.elapsedTime=(kini-awalJam)/1000;return d}},mulai={},lampuNyala=true,tergigit=false,tUcap,sentuhAkhir=-9;
   function ucap(kunci){opts.onSay(kunci)}
   function tambahTusuk(){
-    var diam=opts.isPaused();
     if(jadi>=TOTAL){jadi=KOLOM*3;for(var n=jadi;n<TOTAL;n++)setTusuk(n,0)}
-    setTusuk(jadi,diam?1:.01);if(!diam)pop.push({n:jadi,s:0});jadi++;
+    setTusuk(jadi,.01);pop.push({n:jadi,s:0});jadi++;
   }
   function aksi(n){
-    var t=jam.elapsedTime,diam=opts.isPaused();mulai[n]=t;sentuhAkhir=t;
+    var t=jam.elapsedTime;mulai[n]=t;sentuhAkhir=t;
     if(n==='bubu'){ucap('bubu');var v=new X.Vector3();kepala.getWorldPosition(v);v.y+=.6;v.project(cam);var b=kanvas.getBoundingClientRect();opts.onHearts(b.left+(v.x+1)/2*b.width,b.top+(1-v.y)/2*b.height)}
     if(n==='lampu'){lampuNyala=!lampuNyala;ucap(lampuNyala?'hidup':'mati')}
     if(n==='kopi')ucap('kopi');
     if(n==='kue'){tergigit=!tergigit;ucap(tergigit?'gigit':'baru');if(!tergigit){ujungKue.visible=true;remah.visible=false}}
-    if(n==='laptop'){ketikN=diam?999:0;ucap('laptop')}
-    if(n==='benang'){ucap('benang');if(diam){tambahTusuk();tambahTusuk();tambahTusuk();ujung.copy(lokalKain(tusuk[Math.min(jadi,TOTAL-1)].q))}else antre=Math.min(antre+3,9)}
+    if(n==='laptop'){ketikN=0;ucap('laptop')}
+    if(n==='benang'){ucap('benang');antre=Math.min(antre+3,9)}
     if(n==='kupu')ucap('kupu');
   }
   var sudut=0,target=0,tekan=null,geserDrag=false,arah={x:0,y:0};
@@ -328,7 +327,7 @@ export function createDeskScene(opts) {
   }
   function lama(n){return mulai[n]==null?99:jam.elapsedTime-mulai[n]}
   /* pantulan "squash and stretch" saat benda disentuh */
-  function kenyal(o,n,kuat){var diam=opts.isPaused();var a=lama(n),s=a<.6&&!diam?Math.sin(a*16)*Math.exp(-a*6)*(kuat||.16):0;o.scale.set(1-s*.6,1+s,1-s*.6)}
+  function kenyal(o,n,kuat){var a=lama(n),s=a<.6?Math.sin(a*16)*Math.exp(-a*6)*(kuat||.16):0;o.scale.set(1-s*.6,1+s,1-s*.6)}
   /* benda berjatuhan satu per satu saat meja dibuka */
   var masuk=[laptop,bubu,lampu,mug,kue,bolaB,kain,hakpen,tikus,kupu].map(function(o,i){return {o:o,y:o.position.y,tunda:.1+i*.09}});
   function pantul(x){var c=1.70158,d=c+1;return 1+d*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
@@ -336,21 +335,21 @@ export function createDeskScene(opts) {
   var kursorLalu=-1,terang=1,otomatis=0,jedaKetik=0,posKupu=new X.Vector3(),tmp=new X.Vector3(),camX=0,camY=0;
   (function gambar(){
     if(mati)return;rafId=requestAnimationFrame(gambar);
-    var diam=opts.isPaused(),tenang=opts.isCalm;
+    var tenang=opts.isCalm;
     var dt=Math.min(jam.getDelta(),.05),t=jam.elapsedTime;
     if(!kanvas.offsetParent)return; /* tab disembunyikan */
     ukur();
     var kotak=kanvas.getBoundingClientRect();if(kotak.bottom<0||kotak.top>innerHeight)return;
-    var h=diam?0:1;
+    var h=1; /* pengali gerak */
 
     /* meja bergoyang pelan saat tidak disentuh; kamera mengikuti kursor sedikit */
-    var santai=h&&!tenang&&t-sentuhAkhir>4?Math.sin(t*.35)*5:0;
-    sudut+=(target+santai-sudut)*(diam?1:Math.min(1,dt*5));dunia.rotation.y=sudut*Math.PI/180;
-    camX+=(arah.x*.55*h*(tenang?0:1)-camX)*(diam?1:Math.min(1,dt*3));camY+=(arah.y*.3*h*(tenang?0:1)-camY)*(diam?1:Math.min(1,dt*3));
+    var santai=h&&t-sentuhAkhir>4?Math.sin(t*.35)*5:0;
+    sudut+=(target+santai-sudut)*(Math.min(1,dt*5));dunia.rotation.y=sudut*Math.PI/180;
+    camX+=(arah.x*.55*h*(tenang?0:1)-camX)*(Math.min(1,dt*3));camY+=(arah.y*.3*h*(tenang?0:1)-camY)*(Math.min(1,dt*3));
     cam.position.set(camX,.55+Math.sin(elev)*jarak-camY,Math.cos(elev)*jarak);cam.lookAt(0,.55,0);
 
     /* kupu-kupu */
-    var naikK=lama('kupu')<2.5&&h?Math.sin(lama('kupu')/2.5*Math.PI):0,tk=diam?1:t;
+    var naikK=lama('kupu')<2.5&&h?Math.sin(lama('kupu')/2.5*Math.PI):0,tk=t;
     posKupu.set(Math.sin(tk*.62)*2.1-.2,1.85+Math.sin(tk*1.7)*.28+naikK*.8,Math.sin(tk*1.24)*.85+.25);
     var lamaK=kupu.position.clone();kupu.position.copy(posKupu);
     if(h){var dx=posKupu.x-lamaK.x,dz=posKupu.z-lamaK.z;if(dx*dx+dz*dz>1e-6)kupu.rotation.y=Math.atan2(dx,dz)}
@@ -361,8 +360,8 @@ export function createDeskScene(opts) {
     napasG.scale.y=1+.06*napas;napasG.scale.x=1+.015*napas;
     var tengokY=0,tengokX=0;
     if(h&&!senang){tmp.copy(posKupu);tengokY=Math.max(-.6,Math.min(.6,(tmp.x-(bubu.position.x-.34))*.26));tengokX=-Math.max(-.1,Math.min(.22,(tmp.y-1.2)*.2))}
-    kepala.rotation.y+=(tengokY-kepala.rotation.y)*(diam?1:Math.min(1,dt*4));
-    kepala.rotation.x+=((senang?-.14:tengokX-kuap*.3)-kepala.rotation.x)*(diam?1:Math.min(1,dt*6));
+    kepala.rotation.y+=(tengokY-kepala.rotation.y)*(Math.min(1,dt*4));
+    kepala.rotation.x+=((senang?-.14:tengokX-kuap*.3)-kepala.rotation.x)*(Math.min(1,dt*6));
     kepala.rotation.z=senang?Math.sin(t*5)*.09*h:-.05*napas;
     kepala.position.y=.88+napas*.035+kuap*.04;
     mangap.visible=kuap>.05;mangap.scale.set(1,Math.max(.01,kuap*1.3),.4);
@@ -380,7 +379,7 @@ export function createDeskScene(opts) {
     mata.forEach(function(m){
       var tutup=senang||kuap>.25||(h&&buka<.12);
       m.iris.visible=m.kilau.visible=m.atas.visible=!tutup;m.senyum.visible=tutup;
-      var s=h?buka:.7;m.iris.scale.y+=(.72*s-m.iris.scale.y)*(diam?1:.3);m.atas.scale.y=Math.max(.15,s);
+      var s=h?buka:.7;m.iris.scale.y+=(.72*s-m.iris.scale.y)*(.3);m.atas.scale.y=Math.max(.15,s);
     });
     var tw=(t%5.5)/5.5,kedut=h&&tw>.88&&tw<.94?Math.sin((tw-.88)/.06*Math.PI*2)*.3:0;
     telinga[0].rotation.z=.38+kedut;telinga[1].rotation.z=-.38-(h&&tw>.4&&tw<.46?Math.sin((tw-.4)/.06*Math.PI*2)*.25:0);
@@ -397,7 +396,7 @@ export function createDeskScene(opts) {
     });
 
     /* lampu: denyut 5s, kap mengangguk saat disentuh, debu cahaya */
-    terang+=((lampuNyala?1:0)-terang)*(diam?1:Math.min(1,dt*8));
+    terang+=((lampuNyala?1:0)-terang)*(Math.min(1,dt*8));
     var denyut=.92+.08*Math.cos(t*Math.PI*2/5)*h,ll=lama('lampu');
     kap.rotation.x=.18+(h&&ll<1.2?Math.sin(ll*13)*Math.exp(-ll*3.5)*.55:0);
     kenyal(lampu,'lampu',.1);
@@ -423,7 +422,7 @@ export function createDeskScene(opts) {
     var f=lama('kue'),maju=tergigit&&f<1.1?Math.sin(Math.min(1,f/1.1)*Math.PI):0;
     garpu.position.set(rumahGarpu.x-maju*.8*h,rumahGarpu.y+maju*.95*h,rumahGarpu.z-maju*.72*h);
     garpu.rotation.z=maju*.6*h;garpu.rotation.y=-maju*.5*h;
-    if(tergigit&&(f>.5||diam)){ujungKue.visible=false;remah.visible=true}
+    if(tergigit&&(f>.5)){ujungKue.visible=false;remah.visible=true}
     kenyal(kue,'kue',.1);kenyal(laptop,'laptop',.08);
     buah.rotation.y=h?Math.sin(t*1.3)*.25:0;
 
@@ -438,7 +437,7 @@ export function createDeskScene(opts) {
       }
     }
     for(var i=pop.length-1;i>=0;i--){var pp=pop[i];pp.s=Math.min(1,pp.s+dt*4);setTusuk(pp.n,pantul(pp.s));if(pp.s>=1)pop.splice(i,1)}
-    ujung.lerp(lokalKain(tusuk[Math.min(jadi,TOTAL-1)].q),diam?1:Math.min(1,dt*8));
+    ujung.lerp(lokalKain(tusuk[Math.min(jadi,TOTAL-1)].q),Math.min(1,dt*8));
     var tusukK=fase>0?Math.sin(fase*Math.PI*2):0;
     hakpen.position.set(ujung.x-tusukK*.11,.1+(fase>.5?Math.sin((fase-.5)*2*Math.PI)*.26:0)+Math.sin(t*2.2)*.012*h,ujung.z+tusukK*.05);
     badanHak.rotation.x=(fase>0?Math.sin(fase*Math.PI)*2.4:Math.sin(t*1.5)*.12*h);
@@ -459,7 +458,7 @@ export function createDeskScene(opts) {
     });
 
     /* editor: mengetik terus, jeda, lalu ulang; kursor berkedip 1s */
-    var kursor=diam?1:(Math.floor(t*2)%2);
+    var kursor=(Math.floor(t*2)%2);
     if(h&&ketikN<130){ketikT+=dt;if(ketikT>.06){ketikT=0;ketikN+=1;gambarKode(1)}}
     else if(h){jedaKetik+=dt;if(jedaKetik>3.5){jedaKetik=0;ketikN=0}else if(kursor!==kursorLalu){kursorLalu=kursor;gambarKode(!!kursor)}}
     else if(kursor!==kursorLalu){kursorLalu=kursor;gambarKode(true)}

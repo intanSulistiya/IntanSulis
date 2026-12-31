@@ -1,4 +1,4 @@
-/* Game "Bubu tangkap stroberi" (dipindahkan dari demo). opts: { canvas, isPaused(), onState(s) } */
+/* Game "Bubu tangkap stroberi" (dipindahkan dari demo). opts: { canvas, onState(s) } */
 export function createStrawberryGame(opts) {
 var mati=false;
 var G={main:false,skor:0,sisa:30,x:.5,benda:[],hasil:null,jeda:0,serpih:[],teks:[],noda:[],hiasan:[],kombo:0,goyang:0,tangkap:0,arah:0,xLalu:.5,selesai:0,konfeti:0};
@@ -23,7 +23,6 @@ function gambar(n,x,y,lebar,putar,sx,sy){
 }
 function bayang(x,y,rx,a){gx.fillStyle='rgba(0,0,0,'+a+')';gx.beginPath();gx.ellipse(x,y,rx,rx*.22,0,0,7);gx.fill()}
 function gambarG(){
-  var diam=opts.isPaused();
   var w=gc.clientWidth,h=gc.clientHeight;if(!w||!h)return;
   var dasar=h-LANTAI,t=waktuG;
   gx.clearRect(0,0,w,h);gx.save();
@@ -45,10 +44,10 @@ function gambarG(){
   bayang(bx,dasar+12,lb*.44,.4);
   var napas=Math.sin(t*3)*.025,tg=G.tangkap,lompat=0,miring=G.arah*.22,senang=tg>0||(!G.main&&G.hasil!==null);
   if(tg>0)lompat=Math.sin((1-tg)*Math.PI)*26;
-  if(!G.main&&G.hasil!==null&&!diam){lompat=Math.abs(Math.sin(t*5))*24;miring=Math.sin(t*5)*.14}
+  if(!G.main&&G.hasil!==null){lompat=Math.abs(Math.sin(t*5))*24;miring=Math.sin(t*5)*.14}
   var kempis=G.main&&Math.abs(G.arah)>.2?Math.abs(Math.sin(t*16))*.05:0;
   gambar(senang||(!G.main&&G.hasil===null)?'bubuSenang':'bubuBangun',bx,by-lompat,lb,miring,1-napas*.6+tg*.1+kempis,1+napas-tg*.08-kempis);
-  if(!G.main&&G.hasil===null&&!diam){ /* sebelum mulai: Bubu tidur */
+  if(!G.main&&G.hasil===null){ /* sebelum mulai: Bubu tidur */
     gx.font='800 18px '+'"Plus Jakarta Sans",sans-serif';
     for(var i=0;i<3;i++){var p=((t+i*1.1)%3.3)/3.3;gx.fillStyle='rgba(255,233,194,'+Math.sin(p*Math.PI)+')';gx.fillText('z',bx+lb*.2+p*34,by-lb*.34-p*50)}
   }
@@ -71,17 +70,14 @@ function gambarG(){
   gx.textAlign='left';gx.restore();
 }
 function ledakan(x,y,n,warna,kuat){
-  var diam=opts.isPaused();
-  if(diam)return;
   for(var i=0;i<n;i++){var a=Math.random()*6.28,v=60+Math.random()*kuat;G.serpih.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,r:a,umur:.5+Math.random()*.6,c:warna[i%warna.length]})}
 }
 function putarG(t){
   if(mati||!gc.offsetParent){putaranG=0;return}
   putaranG=requestAnimationFrame(putarG);
-  var diam=opts.isPaused();
   var dt=Math.min(Math.max(0,(t-lastG)/1000),.05);lastG=t;
   var w=gc.clientWidth,h=gc.clientHeight,dasar=h-LANTAI,lb=ukuranBubu(w);
-  if(!diam)waktuG+=dt;
+  waktuG+=dt;
   G.arah+=(Math.max(-1,Math.min(1,(G.x-G.xLalu)*40))-G.arah)*Math.min(1,dt*10);G.xLalu=G.x;
   G.goyang=Math.max(0,G.goyang-dt*3);G.tangkap=Math.max(0,G.tangkap-dt*3.2);
   if(G.main){
@@ -94,13 +90,13 @@ function putarG(t){
         var n=b.kue?3:1;G.skor+=n;G.kombo++;G.tangkap=1;G.benda.splice(i,1);
         ledakan(b.x*w,b.y,b.kue?26:12,b.kue?['#ffd98a','#fff3d0','#ff9f68']:['#ff4d6a','#ffd98a','#7fd080'],b.kue?220:140);
         G.teks.push({x:b.x*w,y:b.y-20,isi:'+'+n,besar:b.kue?34:24,c:b.kue?'#ffd98a':'#ffffff',umur:.9});
-        if(b.kue&&!diam)G.goyang=.6;
+        if(b.kue)G.goyang=.6;
         if(G.kombo>0&&G.kombo%5===0)G.teks.push({x:w/2,y:h*.3,isi:'Combo '+G.kombo+'!',besar:30,c:'#ffb46e',umur:1.2});
-      }else if(b.y>dasar+4){G.kombo=0;if(!diam)G.noda.push({x:b.x,a:.9,kue:b.kue});G.benda.splice(i,1)}
+      }else if(b.y>dasar+4){G.kombo=0;G.noda.push({x:b.x,a:.9,kue:b.kue});G.benda.splice(i,1)}
     }
-    if(G.sisa<=0){G.main=false;G.sisa=0;G.hasil=G.skor;G.benda=[];G.konfeti=diam?0:2.5;}
+    if(G.sisa<=0){G.main=false;G.sisa=0;G.hasil=G.skor;G.benda=[];G.konfeti=2.5;}
     labelGame();
-  }else if(!diam&&G.hasil===null){ /* sebelum mulai: stroberi melayang turun pelan */
+  }else if(G.hasil===null){ /* sebelum mulai: stroberi melayang turun pelan */
     G.jeda-=dt;if(G.jeda<=0){G.jeda=1.1;G.benda.push({x:.05+Math.random()*.9,y:-30,v:55,kue:Math.random()<.15,f:Math.random()*6})}
     for(var i=G.benda.length-1;i>=0;i--){G.benda[i].y+=G.benda[i].v*dt;if(G.benda[i].y>dasar)G.benda.splice(i,1)}
   }

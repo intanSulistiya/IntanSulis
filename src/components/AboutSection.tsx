@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useUi } from "@/contexts/UiContext";
 import { translations } from "@/locales/translations";
 
 const YEARS = 3;
@@ -46,14 +45,13 @@ function Words({ text }: { text: string }) {
 }
 
 function Years() {
-  const { paused } = useUi();
   const [value, setValue] = useState(YEARS);
   const ref = useRef<HTMLElement>(null);
   const done = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || paused || done.current) return;
+    if (!el || done.current) return;
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || done.current) return;
@@ -71,7 +69,7 @@ function Years() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [paused]);
+  }, []);
 
   return <b ref={ref}>{value}</b>;
 }

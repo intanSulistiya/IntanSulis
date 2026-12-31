@@ -7,9 +7,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ClickSpark from "@/components/ClickSpark";
 
-/* Dipasang sebelum halaman digambar agar mode gelap dan jeda animasi tidak berkedip. */
-const PREFS_SCRIPT = `(function(){var d=document.documentElement,t,g;try{t=localStorage.getItem('tema');g=localStorage.getItem('gerak')}catch(e){}
-d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.gerak=g==='mati'?'mati':'hidup'})()`;
+/* Dipasang sebelum halaman digambar agar mode gelap tidak berkedip. */
+const PREFS_SCRIPT = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('tema')}catch(e){}
+d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()`;
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",

@@ -11,7 +11,7 @@ import { translations } from "@/locales/translations";
 export default function Header() {
   const { language } = useLanguage();
   const t = translations[language];
-  const { theme, toggleTheme, paused, togglePaused } = useUi();
+  const { theme, toggleTheme } = useUi();
   const onPlay = usePathname() === "/play";
   const [open, setOpen] = useState(false);
 
@@ -56,21 +56,6 @@ export default function Header() {
             </Link>
           ))}
           <span className="kontrol">
-            <button
-              type="button"
-              className="tema gerak"
-              aria-pressed={!paused}
-              aria-label={t.ui.animations}
-              onClick={togglePaused}
-            >
-              <svg className="jeda-ikon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                <rect x="6" y="5" width="4" height="14" rx="1" />
-                <rect x="14" y="5" width="4" height="14" rx="1" />
-              </svg>
-              <svg className="main-ikon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </button>
             <button
               type="button"
               className="tema"

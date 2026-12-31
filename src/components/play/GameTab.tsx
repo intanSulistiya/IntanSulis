@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useUi } from "@/contexts/UiContext";
 import { translations } from "@/locales/translations";
 import { createStrawberryGame } from "./strawberryGame";
 
@@ -15,21 +14,14 @@ interface GameState {
 export default function GameTab({ hidden }: { hidden: boolean }) {
   const { language } = useLanguage();
   const ui = translations[language].ui;
-  const { paused } = useUi();
   const canvas = useRef<HTMLCanvasElement>(null);
   const game = useRef<ReturnType<typeof createStrawberryGame> | null>(null);
-  const pausedRef = useRef(paused);
   const [state, setState] = useState<GameState>({ running: false, score: 0, time: 30, result: null });
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
 
   useEffect(() => {
     if (!canvas.current) return;
     game.current = createStrawberryGame({
       canvas: canvas.current,
-      isPaused: () => pausedRef.current,
       onState: setState,
     });
     return () => {

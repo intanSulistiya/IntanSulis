@@ -18,8 +18,8 @@ export const projectsDataBilingual = {
     {
       title: "Personal Portfolio Website",
       description: "Modern and responsive personal portfolio website. Built with Next.js and Tailwind CSS for an elegant and user-friendly interface.",
-      image: "/image/projects/portfolio-1.webp",
-      images: ["/image/projects/portfolio-2.webp", "/image/projects/portfolio-3.webp"],
+      image: "/image/projects/portfolio-v2-1.webp",
+      images: ["/image/projects/portfolio-v2-2.webp", "/image/projects/portfolio-v2-3.webp"],
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       link: "#",
       category: "Portfolio",
@@ -116,8 +116,8 @@ export const projectsDataBilingual = {
     {
       title: "Website Portfolio Personal",
       description: "Website portfolio personal dengan desain modern dan responsive. Menggunakan Next.js dan Tailwind CSS untuk tampilan yang elegan dan user-friendly.",
-      image: "/image/projects/portfolio-1.webp",
-      images: ["/image/projects/portfolio-2.webp", "/image/projects/portfolio-3.webp"],
+      image: "/image/projects/portfolio-v2-1.webp",
+      images: ["/image/projects/portfolio-v2-2.webp", "/image/projects/portfolio-v2-3.webp"],
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       link: "#",
       category: "Portfolio",

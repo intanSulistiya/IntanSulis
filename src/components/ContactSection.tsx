@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useUi } from "@/contexts/UiContext";
 import { translations } from "@/locales/translations";
 import { EASE, spawnHearts } from "@/lib/effects";
 
@@ -14,7 +13,6 @@ const SOCIALS = [
 
 /** Kucing Bubu yang senang saat disentuh. Hiasan, jadi dilewati pembaca layar. */
 function Bubu() {
-  const { paused } = useUi();
   const [happy, setHappy] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -27,11 +25,10 @@ function Bubu() {
       aria-hidden="true"
       onClick={(e) => {
         const el = e.currentTarget;
-        if (!paused)
-          el.querySelector("img")?.animate(
-            [{ rotate: "y 0deg", scale: 1 }, { rotate: "y 180deg", scale: 1.3 }, { rotate: "y 360deg", scale: 1 }],
-            { duration: 800, easing: EASE },
-          );
+        el.querySelector("img")?.animate(
+          [{ rotate: "y 0deg", scale: 1 }, { rotate: "y 180deg", scale: 1.3 }, { rotate: "y 360deg", scale: 1 }],
+          { duration: 800, easing: EASE },
+        );
         const r = el.getBoundingClientRect();
         spawnHearts(r.left + r.width / 2, r.top);
         setHappy(true);

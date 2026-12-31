@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useUi } from "@/contexts/UiContext";
 import { translations } from "@/locales/translations";
 import { spawnHearts } from "@/lib/effects";
 
@@ -12,19 +11,13 @@ type ReactionKey = keyof (typeof translations)["en"]["ui"]["reactions"];
 export default function DeskTab({ hidden }: { hidden: boolean }) {
   const { language } = useLanguage();
   const ui = translations[language].ui;
-  const { paused } = useUi();
   const canvas = useRef<HTMLCanvasElement>(null);
   const desk = useRef<Desk | null>(null);
-  const pausedRef = useRef(paused);
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [angle, setAngle] = useState(0);
   const [color, setColor] = useState<"kayu" | "marun">("kayu");
   const [said, setSaid] = useState<ReactionKey | null>(null);
   const sayTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
 
   useEffect(() => {
     let cancelled = false;
@@ -34,7 +27,6 @@ export default function DeskTab({ hidden }: { hidden: boolean }) {
         if (cancelled || !canvas.current) return;
         desk.current = createDeskScene({
           canvas: canvas.current,
-          isPaused: () => pausedRef.current,
           isCalm: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           onSay: (key: ReactionKey) => {
             setSaid(key);
