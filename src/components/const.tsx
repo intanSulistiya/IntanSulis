@@ -160,11 +160,11 @@ export const projectsDataBilingual = {
       title: "Menu Online GK Cafe",
       description: "Website menu online cafe di Jeneponto dengan tampilan yang responsive dan mudah digunakan. Menampilkan menu lengkap dengan kategori makanan dan minuman.",
       image: "/api/placeholder/400/250",
-      images: [
-        "/image/projects/gk-cafe-1.jpg",
-        "/image/projects/gk-cafe-2.jpg",
-        "/image/projects/gk-cafe-3.jpg"
-      ],
+      // images: [
+      //   "/image/projects/gk-cafe-1.jpg",
+      //   "/image/projects/gk-cafe-2.jpg",
+      //   "/image/projects/gk-cafe-3.jpg"
+      // ],
       technologies: ["Laravel", "Filament", "MySQL"],
       link: "#",
       category: "Business",

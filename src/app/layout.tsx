@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { UiProvider } from "@/contexts/UiContext";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ClickSpark from "@/components/ClickSpark";
+
+/* Dipasang sebelum halaman digambar agar mode gelap dan jeda animasi tidak berkedip. */
+const PREFS_SCRIPT = `(function(){var d=document.documentElement,t,g;try{t=localStorage.getItem('tema');g=localStorage.getItem('gerak')}catch(e){}
+d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.gerak=g==='mati'?'mati':'hidup'})()`;
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -91,14 +99,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${dmSans.variable} ${plusJakarta.variable}`}>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${plusJakarta.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         {/* <link rel="manifest" href="/site.webmanifest" /> */}
-        <meta name="theme-color" content="#0a0a0a" />
+        <meta name="theme-color" content="#800000" />
+        <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
 
         {/* Preconnect untuk performa */}
@@ -109,9 +123,14 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
       </head>
-      <body className="antialiased bg-[#fafafa] text-gray-900 selection:bg-[#800000]/20 selection:text-gray-900">
+      <body>
         <LanguageProvider>
-          {children}
+          <UiProvider>
+            <Header />
+            {children}
+            <Footer />
+            <ClickSpark />
+          </UiProvider>
         </LanguageProvider>
       </body>
     </html>

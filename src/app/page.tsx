@@ -1,23 +1,26 @@
 "use client";
-import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
+import { useEffect, useRef } from "react";
 import AboutSection from "@/components/AboutSection";
-import ProjectsSection from "@/components/ProjectsSection";
 import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import HeroSection from "@/components/HeroSection";
+import ProjectsSection from "@/components/ProjectsSection";
+import { useUi } from "@/contexts/UiContext";
+import { startPageMotion } from "@/lib/pageMotion";
 
 export default function Home() {
+  const { paused } = useUi();
+  const main = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (main.current) return startPageMotion(main.current, paused);
+  }, [paused]);
+
   return (
-    <div className="bg-[#fafafa] min-h-screen">
-      <Header />
-      <main className="flex flex-col items-center justify-center pt-16">
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <ContactSection />
-        <Footer />
-      </main>
-    </div>
+    <main id="porto" ref={main}>
+      <HeroSection />
+      <AboutSection />
+      <ProjectsSection />
+      <ContactSection />
+    </main>
   );
 }
-
