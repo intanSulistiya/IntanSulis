@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Porto Intan Sulistiya
 
-## Getting Started
+Portofolio Next.js (App Router) dalam dua bahasa (EN/ID), dengan mode gelap.
 
-First, run the development server:
+## Menjalankan
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Halaman
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` porto: profil, proyek, dan kontak.
+- `/play` meja 3D (three.js, hanya dimuat di halaman ini) dan game "Bubu tangkap stroberi".
 
-## Learn More
+## Lokasi isi
 
-To learn more about Next.js, take a look at the following resources:
+- Teks: `src/locales/translations.ts`
+- Proyek: `src/components/const.tsx` (data EN dan ID terpisah, ubah keduanya)
+- Gaya: `src/app/globals.css`
+- CV: `public/pdf/`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Screenshot proyek
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Simpan gambar di `public/image/`, lalu isi `image` pada proyek di `const.tsx`.
+Selama isinya masih `/api/placeholder/...`, kartu menampilkan "Screenshot coming soon".
 
-## Deploy on Vercel
+## Belum tersambung
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Tombol musik masih memutar melodi contoh, belum playlist Spotify.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+Vercel, project `intan-porto`. Branch untuk tampilan ini: `porto.V3`.
