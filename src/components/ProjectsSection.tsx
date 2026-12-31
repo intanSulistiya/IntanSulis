@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import ImageSlider from "./ImageSlider";
 import { categories, getProjects, Project } from "./const";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useUi } from "@/contexts/UiContext";
@@ -37,7 +38,11 @@ export default function ProjectsSection() {
   const detail = projects.find((x) => x.id === detailId);
 
   useEffect(() => {
-    if (detailId !== null && !dialog.current?.open) dialog.current?.showModal();
+    if (detailId !== null && !dialog.current?.open) {
+      dialog.current?.showModal();
+      // Fokus di dialog, bukan di tombol slider, supaya geser otomatis tidak langsung tertahan.
+      dialog.current?.focus();
+    }
   }, [detailId]);
 
   return (
@@ -133,17 +138,19 @@ export default function ProjectsSection() {
     {/* Di luar <section> supaya posisi modal tidak terkena gaya isi section. */}
     <dialog
       ref={dialog}
+      tabIndex={-1}
+      aria-labelledby="judul-detail"
       onClose={() => setDetailId(null)}
       onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
     >
       {detail && (
         <>
           <Badges project={detail} online={p.online} offline={p.offline} />
-          <h3 className="judul-detail">{detail.title}</h3>
+          <h3 className="judul-detail" id="judul-detail">{detail.title}</h3>
+          {screenshots(detail).length > 0 && (
+            <ImageSlider key={detail.id} images={screenshots(detail)} title={detail.title} labels={t.ui} />
+          )}
           <p>{detail.detailDescription ?? detail.description}</p>
-          {screenshots(detail).map((src) => (
-            <Image key={src} className="gambar-detail" src={src} alt={detail.title} width={960} height={540} />
-          ))}
           <h4>{p.technologiesUsed}</h4>
           <ul className="tek">
             {detail.technologies.map((tech) => (

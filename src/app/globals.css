@@ -245,17 +245,18 @@ h1 .kata+.kata{text-shadow:1px 1px 0 var(--alas),2px 2px 0 var(--alas),3px 3px 0
 .tombol:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sisi)}
 header .tombol.tema{box-shadow:none}
 /* kartu miring mengikuti gulir dan kursor */
-.miring{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform 220ms var(--ease-out),border-color 220ms ease,box-shadow 220ms ease}
+.miring{transform:perspective(900px) rotateX(calc(var(--rx,0deg) + var(--masuk,0deg))) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform 220ms var(--ease-out),border-color 220ms ease,box-shadow 220ms ease}
 .kotak.miring,.fakta article.miring{isolation:auto;box-shadow:0 22px 34px -22px rgba(60,0,0,.45);background-image:radial-gradient(260px circle at var(--x,50%) var(--y,50%),var(--sorot,transparent),transparent 70%)}
 .kotak.miring:before,.fakta article.miring:before{display:none}
 .kotak.miring.aktif,.fakta article.miring.aktif{--sorot:var(--cahaya);border-color:var(--aksen)}
-.kotak.miring>*{transform:translateZ(18px)}
-.kotak.miring>h3{transform:translateZ(38px)}
+/* Hanya gambar yang diangkat; teks yang diangkat membesar lalu saling menindih. */
+.kotak.miring>.bingkai{transform:translateZ(18px)}
 .fakta article.miring>svg{transform:translateZ(44px)}
-.fakta article.miring>h4{transform:translateZ(26px)}
-.fakta,.proyek{perspective:1200px}
+/* Tanpa perspective di kontainer: titik pusatnya jauh dari kartu dan menggeser isinya. */
 .muncul{rotate:x 34deg;transform-origin:50% 100%}
 .muncul.ada{rotate:x 0deg;transition:opacity 500ms var(--ease-out),translate 600ms var(--ease-out),rotate 700ms var(--ease-out)}
+.miring.muncul{rotate:none;--masuk:34deg;transform-origin:50% 50%}
+.miring.muncul.ada{--masuk:0deg;transition:opacity 500ms var(--ease-out),translate 600ms var(--ease-out),transform 700ms var(--ease-out)}
 .layanan{box-shadow:0 8px 0 var(--alas),0 34px 40px -26px rgba(60,0,0,.6)}
 .pita{transform:perspective(700px) rotateX(18deg) rotateZ(-1.4deg);box-shadow:0 18px 26px -22px rgba(60,0,0,.6)}
 /* foto: kartu tebal dengan lapisan marun di belakang */
@@ -366,6 +367,26 @@ dialog .judul-detail{font-size:1.5rem;margin-bottom:12px}
 dialog h4{margin:18px 0 8px}
 dialog form{margin:0}
 .gambar-detail{width:100%;height:auto;border-radius:12px;margin-bottom:12px}
+/* detail proyek: slider gambar */
+dialog{width:min(680px,calc(100vw - 28px));scrollbar-width:thin;scrollbar-color:var(--garis) transparent}
+.geser{margin-bottom:10px}
+.geser-layar{position:relative;border:1px solid var(--garis);border-radius:12px;overflow:hidden}
+.geser-rel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.geser-rel::-webkit-scrollbar{display:none}
+.geser-rel>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.geser-rel img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.geser svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.geser button{display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%}
+.geser .geser-panah{position:absolute;top:50%;translate:0 -50%;background:rgba(30,6,6,.62);border-color:transparent;color:#fff}
+.geser-panah.kiri{left:8px} .geser-panah.kanan{right:8px}
+.geser-bawah{display:flex;justify-content:center;align-items:center;margin-top:4px}
+.geser .geser-titik{width:32px;border:0;background:none}
+.geser-titik:after{content:"";width:8px;height:8px;border-radius:999px;background:var(--redup);opacity:.45;transition:width 220ms var(--ease-out),opacity 220ms ease,background-color 220ms ease}
+.geser-titik[aria-current="true"]:after{width:20px;opacity:1;background:var(--aksen)}
+.geser .geser-jeda{margin-left:8px}
+@media (max-width:599px){
+  dialog{padding:18px}
+}
 .bingkai img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .ikuti{margin:28px 0 12px}
 .aksi a.tombol{padding-block:9px;font-size:.9rem}

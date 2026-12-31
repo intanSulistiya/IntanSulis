@@ -3,6 +3,11 @@ export const translations = {
     // Teks antarmuka tampilan baru dan halaman Play
     ui: {
       screenshotSoon: "Screenshot coming soon",
+      gallery: "Project images",
+      prevImage: "Previous image",
+      nextImage: "Next image",
+      playSlides: "Start slideshow",
+      pauseSlides: "Pause slideshow",
       noUrl: "This project has no web address filled in yet.",
       animations: "Animations",
       darkMode: "Dark mode",
@@ -154,6 +159,11 @@ export const translations = {
     // Teks antarmuka tampilan baru dan halaman Play
     ui: {
       screenshotSoon: "Screenshot menyusul",
+      gallery: "Gambar proyek",
+      prevImage: "Gambar sebelumnya",
+      nextImage: "Gambar berikutnya",
+      playSlides: "Putar otomatis",
+      pauseSlides: "Jeda otomatis",
       noUrl: "Alamat web proyek ini belum diisi.",
       animations: "Animasi",
       darkMode: "Mode gelap",
