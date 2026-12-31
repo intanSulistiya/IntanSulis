@@ -18,8 +18,8 @@ export const projectsDataBilingual = {
     {
       title: "Personal Portfolio Website",
       description: "Modern and responsive personal portfolio website. Built with Next.js and Tailwind CSS for an elegant and user-friendly interface.",
-      image: "/api/placeholder/400/250",
-      images: ["/api/placeholder/800/500", "/api/placeholder/800/500", "/api/placeholder/800/500"],
+      image: "/image/projects/portfolio-1.webp",
+      images: ["/image/projects/portfolio-2.webp", "/image/projects/portfolio-3.webp"],
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       link: "#",
       category: "Portfolio",
@@ -30,7 +30,8 @@ export const projectsDataBilingual = {
     {
       title: "Jendig BPDAS",
       description: "Web-based digital correspondence system for BPDAS with integrated Content Management System (CMS). Digitalizing the mail administration process.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/jendig-1.webp",
+      images: ["/image/projects/jendig-2.webp", "/image/projects/jendig-3.webp"],
       technologies: ["Laravel", "JavaScript", "MySQL", "Bootstrap 5"],
       link: "#",
       category: "CMS",
@@ -50,7 +51,8 @@ export const projectsDataBilingual = {
     {
       title: "Stone House QR Menu",
       description: "Progressive Web Application (PWA) based service information system integrated with QR Code and Prophet algorithm for Stone House Cafe in Makassar.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/stonehouse-1.webp",
+      images: ["/image/projects/stonehouse-2.webp"],
       technologies: ["PHP Native", "JavaScript", "MySQL", "Bootstrap 5"],
       link: "#",
       category: "Business",
@@ -60,12 +62,7 @@ export const projectsDataBilingual = {
     {
       title: "GK Cafe Online Menu",
       description: "Responsive and user-friendly online cafe menu website in Jeneponto. Displays complete menu with food and beverage categories.",
-      // image: "/api/placeholder/400/250",
-      // images: [
-      //   "/image/projects/gk-cafe-1.jpg",
-      //   "/image/projects/gk-cafe-2.jpg",
-      //   "/image/projects/gk-cafe-3.jpg"
-      // ],
+      image: "/image/projects/gk-cafe-1.webp",
       technologies: ["Laravel", "Filament", "MySQL"],
       link: "#",
       category: "Business",
@@ -75,7 +72,8 @@ export const projectsDataBilingual = {
     {
       title: "Sayang Rakyat App",
       description: "Vote prediction system for ELECTIONS based on voter data input. Web-based application for analysis and prediction of election results.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/sayang-rakyat-1.webp",
+      images: ["/image/projects/sayang-rakyat-2.webp"],
       technologies: ["Laravel", "Filament", "MySQL"],
       link: "#",
       category: "Business",
@@ -105,7 +103,8 @@ export const projectsDataBilingual = {
     {
       title: "Jastip App Papua – Makassar",
       description: "Shopping service application with visual delivery tracking features and responsive payment interface. Integrated with API for real-time status updates.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/jastip-1.webp",
+      images: ["/image/projects/jastip-2.webp", "/image/projects/jastip-3.webp"],
       technologies: ["Laravel", "Filament", "MySQL"],
       link: "#",
       category: "Business",
@@ -117,8 +116,8 @@ export const projectsDataBilingual = {
     {
       title: "Website Portfolio Personal",
       description: "Website portfolio personal dengan desain modern dan responsive. Menggunakan Next.js dan Tailwind CSS untuk tampilan yang elegan dan user-friendly.",
-      image: "/api/placeholder/400/250",
-      images: ["/api/placeholder/800/500", "/api/placeholder/800/500", "/api/placeholder/800/500"],
+      image: "/image/projects/portfolio-1.webp",
+      images: ["/image/projects/portfolio-2.webp", "/image/projects/portfolio-3.webp"],
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       link: "#",
       category: "Portfolio",
@@ -129,7 +128,8 @@ export const projectsDataBilingual = {
     {
       title: "Jendig BPDAS",
       description: "Sistem persuratan digital berbasis web untuk BPDAS dengan Content Management System (CMS) terintegrasi. Mendigitalisasi proses administrasi surat-menyurat.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/jendig-1.webp",
+      images: ["/image/projects/jendig-2.webp", "/image/projects/jendig-3.webp"],
       technologies: ["Laravel", "JavaScript", "MySQL", "Bootstrap 5"],
       link: "#",
       category: "CMS",
@@ -149,7 +149,8 @@ export const projectsDataBilingual = {
     {
       title: "Stone House QR Menu",
       description: "Sistem informasi layanan berbasis Progressive Web Application (PWA) terintegrasi dengan QR Code dan algoritma Prophet untuk Kafe Stone House di Makassar.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/stonehouse-1.webp",
+      images: ["/image/projects/stonehouse-2.webp"],
       technologies: ["PHP Native", "JavaScript", "MySQL", "Bootstrap 5"],
       link: "#",
       category: "Business",
@@ -159,12 +160,7 @@ export const projectsDataBilingual = {
     {
       title: "Menu Online GK Cafe",
       description: "Website menu online cafe di Jeneponto dengan tampilan yang responsive dan mudah digunakan. Menampilkan menu lengkap dengan kategori makanan dan minuman.",
-      image: "/api/placeholder/400/250",
-      // images: [
-      //   "/image/projects/gk-cafe-1.jpg",
-      //   "/image/projects/gk-cafe-2.jpg",
-      //   "/image/projects/gk-cafe-3.jpg"
-      // ],
+      image: "/image/projects/gk-cafe-1.webp",
       technologies: ["Laravel", "Filament", "MySQL"],
       link: "#",
       category: "Business",
@@ -174,7 +170,8 @@ export const projectsDataBilingual = {
     {
       title: "Sayang Rakyat App",
       description: "Sistem prediksi suara pada PEMILU berdasarkan inputan data pemilih. Aplikasi berbasis web untuk analisis dan prediksi hasil pemilihan umum.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/sayang-rakyat-1.webp",
+      images: ["/image/projects/sayang-rakyat-2.webp"],
       technologies: ["Laravel", "Filament", "MySQL"],
       link: "#",
       category: "Business",
@@ -204,7 +201,8 @@ export const projectsDataBilingual = {
     {
       title: "Jastip App Papua – Makassar",
       description: "Aplikasi jasa titip dengan fitur tracking visual pengiriman dan interface pembayaran yang responsif. Terintegrasi dengan API untuk real-time status update.",
-      image: "/api/placeholder/400/250",
+      image: "/image/projects/jastip-1.webp",
+      images: ["/image/projects/jastip-2.webp", "/image/projects/jastip-3.webp"],
       technologies: ["Laravel", "Filament", "MySQL"],
       link: "#",
       category: "Business",

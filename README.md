@@ -25,7 +25,8 @@ Buka http://localhost:3000.
 
 ## Screenshot proyek
 
-Simpan gambar di `public/image/`, lalu isi `image` pada proyek di `const.tsx`.
+Simpan gambar di `public/image/projects/` (webp, 1280×720), lalu isi `image` (dan `images` untuk tambahan) pada proyek di `const.tsx`, di data EN dan ID.
+Gambar yang ada diambil dari aplikasi yang dijalankan lokal dengan data demo.
 Selama isinya masih `/api/placeholder/...`, kartu menampilkan "Screenshot coming soon".
 
 ## Belum tersambung
